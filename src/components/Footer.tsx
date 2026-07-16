@@ -1,4 +1,4 @@
-import { Zap } from "lucide-react";
+import { Zap, Phone, Mail } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -10,7 +10,18 @@ export default function Footer() {
           </span>
           zukkaus
         </div>
-        <p>Managed IT, security &amp; cloud infrastructure.</p>
+
+        <div className="flex items-center gap-5">
+          <a href="tel:+14056980118" className="flex items-center gap-1.5 hover:text-slate-300 transition-colors">
+            <Phone size={14} />
+            (405) 698-0118
+          </a>
+          <a href="mailto:info@zukkaus.com" className="flex items-center gap-1.5 hover:text-slate-300 transition-colors">
+            <Mail size={14} />
+            info@zukkaus.com
+          </a>
+        </div>
+
         <p>&copy; {new Date().getFullYear()} Zukkaus. All rights reserved.</p>
       </div>
     </footer>

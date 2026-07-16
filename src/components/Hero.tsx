@@ -1,11 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative overflow-hidden pt-40 pb-28 px-6">
+    <section className="relative overflow-hidden pt-40 pb-28 px-6">
       <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_60%_60%_at_50%_0%,black,transparent)]" />
       <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl animate-float-slow" />
       <div className="absolute top-10 -right-20 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl animate-float" />
@@ -49,19 +50,19 @@ export default function Hero() {
           transition={{ duration: 0.7, delay: 0.3 }}
           className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4"
         >
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="group inline-flex items-center gap-2 rounded-full bg-white text-[#05070d] font-medium px-6 py-3 hover:bg-slate-200 transition-colors"
           >
             Get a Free Consultation
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </a>
-          <a
-            href="#services"
+          </Link>
+          <Link
+            href="/services"
             className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-slate-200 hover:bg-white/5 transition-colors"
           >
             Explore Services
-          </a>
+          </Link>
         </motion.div>
       </div>
     </section>

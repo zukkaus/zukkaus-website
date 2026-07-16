@@ -1,18 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Zap } from "lucide-react";
 
 const LINKS = [
-  { href: "#services", label: "Services" },
-  { href: "#process", label: "Process" },
-  { href: "#why-us", label: "Why Zukkaus" },
-  { href: "#contact", label: "Contact" },
+  { href: "/services", label: "Services" },
+  { href: "/process", label: "Process" },
+  { href: "/why-us", label: "Why Zukkaus" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -21,34 +24,44 @@ export default function Nav() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-[#05070d]/80 backdrop-blur-md border-b border-white/5" : ""
+        scrolled || open ? "bg-[#05070d]/80 backdrop-blur-md border-b border-white/5" : ""
       }`}
     >
       <nav className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
-        <a href="#top" className="flex items-center gap-2 font-display font-semibold text-lg tracking-tight">
+        <Link href="/" className="flex items-center gap-2 font-display font-semibold text-lg tracking-tight">
           <span className="grid place-items-center h-8 w-8 rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 text-[#05070d]">
             <Zap size={16} strokeWidth={2.5} />
           </span>
           zukkaus
-        </a>
+        </Link>
 
-        <div className="hidden md:flex items-center gap-8 text-sm text-slate-300">
+        <div className="hidden md:flex items-center gap-8 text-sm">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} className="hover:text-white transition-colors">
+            <Link
+              key={l.href}
+              href={l.href}
+              className={`transition-colors ${
+                pathname === l.href ? "text-white" : "text-slate-300 hover:text-white"
+              }`}
+            >
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
 
-        <a
-          href="#contact"
+        <Link
+          href="/contact"
           className="hidden md:inline-flex items-center rounded-full bg-white text-[#05070d] text-sm font-medium px-4 py-2 hover:bg-slate-200 transition-colors"
         >
           Get a Free Consultation
-        </a>
+        </Link>
 
         <button
           aria-label="Toggle menu"
@@ -62,22 +75,20 @@ export default function Nav() {
       {open && (
         <div className="md:hidden bg-[#05070d] border-b border-white/5 px-6 pb-6 flex flex-col gap-4">
           {LINKS.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
-              onClick={() => setOpen(false)}
-              className="text-slate-300 hover:text-white"
+              className={pathname === l.href ? "text-white" : "text-slate-300 hover:text-white"}
             >
               {l.label}
-            </a>
+            </Link>
           ))}
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
+          <Link
+            href="/contact"
             className="inline-flex justify-center rounded-full bg-white text-[#05070d] text-sm font-medium px-4 py-2"
           >
             Get a Free Consultation
-          </a>
+          </Link>
         </div>
       )}
     </header>
