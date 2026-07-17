@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X, Zap } from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 const LINKS = [
   { href: "/services", label: "Services" },
@@ -36,9 +37,7 @@ export default function Nav() {
     >
       <nav className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
         <Link href="/" className="flex items-center gap-2 font-display font-semibold text-lg tracking-tight">
-          <span className="grid place-items-center h-8 w-8 rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 text-[#05070d]">
-            <Zap size={16} strokeWidth={2.5} />
-          </span>
+          <Image src="/brand/logo-mark.png" alt="Zukkaus" width={555} height={413} priority className="h-9 w-auto" />
           zukkaus
         </Link>
 
