@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, ShieldCheck } from "lucide-react";
+import ParticleField from "@/components/ParticleField";
 
 export default function Hero() {
   return (
@@ -10,6 +11,7 @@ export default function Hero() {
       <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_60%_60%_at_50%_0%,black,transparent)]" />
       <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-cyan-500/20 blur-3xl animate-float-slow" />
       <div className="absolute top-10 -right-20 h-80 w-80 rounded-full bg-indigo-500/20 blur-3xl animate-float" />
+      <ParticleField />
 
       <div className="relative mx-auto max-w-5xl text-center">
         <motion.div
