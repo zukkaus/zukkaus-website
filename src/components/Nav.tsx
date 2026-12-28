@@ -36,9 +36,9 @@ export default function Nav() {
       }`}
     >
       <nav className="mx-auto max-w-6xl px-6 py-3 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3 font-display font-semibold text-2xl tracking-tight">
+        <Link href="/" className="flex items-center gap-3 whitespace-nowrap font-display font-semibold text-2xl tracking-tight">
           <Image src="/brand/logo-mark.png" alt="Zukkaus" width={599} height={534} priority className="h-[67px] w-auto" />
-          zukkaus
+          Zukkaus IT
         </Link>
 
         <div className="hidden md:flex items-center gap-8 text-sm">

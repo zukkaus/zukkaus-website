@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="mx-auto max-w-6xl flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
         <div className="flex items-center gap-3 font-display font-semibold text-lg text-slate-300">
           <Image src="/brand/logo-mark.png" alt="Zukkaus" width={599} height={534} className="h-[59px] w-auto" />
-          zukkaus
+          Zukkaus IT
         </div>
 
         <div className="flex items-center gap-5">
