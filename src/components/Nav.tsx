@@ -35,9 +35,9 @@ export default function Nav() {
         scrolled || open ? "bg-[#05070d]/80 backdrop-blur-md border-b border-white/5" : ""
       }`}
     >
-      <nav className="mx-auto max-w-6xl px-6 py-4 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-2 font-display font-semibold text-lg tracking-tight">
-          <Image src="/brand/logo-mark.png" alt="Zukkaus" width={599} height={534} priority className="h-9 w-auto" />
+      <nav className="mx-auto max-w-6xl px-6 py-3 flex items-center justify-between">
+        <Link href="/" className="flex items-center gap-3 font-display font-semibold text-2xl tracking-tight">
+          <Image src="/brand/logo-mark.png" alt="Zukkaus" width={599} height={534} priority className="h-14 w-auto" />
           zukkaus
         </Link>
 
